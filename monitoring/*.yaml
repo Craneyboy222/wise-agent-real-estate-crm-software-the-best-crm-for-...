@@ -1,0 +1,20 @@
+/*
+apiVersion: monitoring.coreos.com/v1
+kind: Prometheus
+metadata:
+  name: enterprise-app-prometheus
+spec:
+  serviceMonitorSelector:
+    matchLabels:
+      team: frontend
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Grafana
+metadata:
+  name: enterprise-app-grafana
+spec:
+  ingress:
+    enabled: true
+    hosts:
+    - grafana.enterprise-app.example.com
+*/

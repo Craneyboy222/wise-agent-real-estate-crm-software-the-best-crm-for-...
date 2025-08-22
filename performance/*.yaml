@@ -1,0 +1,30 @@
+load_balancer:
+  type: 'application'
+  auto_scaling:
+    enabled: true
+    min_instances: 2
+    max_instances: 10
+    scale_up_threshold: 75%
+    scale_down_threshold: 25%
+
+cdn_configuration:
+  provider: 'AWS CloudFront'
+  caching_rules:
+    - path_pattern: '/static/*'
+      ttl: 3600
+
+monitoring:
+  tool: 'AWS CloudWatch'
+  metrics:
+    - name: 'CPUUtilization'
+      threshold: 70%
+    - name: 'MemoryUsage'
+      threshold: 75%
+
+performance_testing:
+  tool: 'Apache JMeter'
+  test_plan:
+    - endpoint: '/api/users'
+      load: 1000 requests per second
+    - endpoint: '/api/contacts'
+      load: 500 requests per second

@@ -1,0 +1,14 @@
+apiVersion: 1
+datasources:
+- name: Prometheus
+  type: prometheus
+  access: proxy
+  url: http://prometheus:9090
+  isDefault: true
+
+annotations:
+  list:
+  - name: Deployments
+    datasource: Prometheus
+    enable: true
+    iconColor: 'rgba(255, 96, 96, 1)'

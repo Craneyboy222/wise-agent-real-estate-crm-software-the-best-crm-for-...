@@ -1,0 +1,103 @@
+openapi: 3.0.0
+info:
+  title: Enterprise Application API
+  version: 1.0.0
+  description: API documentation for the Enterprise Application
+servers:
+  - url: http://localhost:3000/api
+paths:
+  /users:
+    get:
+      summary: Retrieves a list of users
+      responses:
+        '200':
+          description: A list of users
+    post:
+      summary: Creates a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '201':
+          description: User created successfully
+  /contacts:
+    get:
+      summary: Retrieves a list of contacts
+      responses:
+        '200':
+          description: A list of contacts
+    post:
+      summary: Creates a new contact
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                phone:
+                  type: string
+      responses:
+        '201':
+          description: Contact created successfully
+  /leads:
+    get:
+      summary: Retrieves a list of leads
+      responses:
+        '200':
+          description: A list of leads
+    post:
+      summary: Creates a new lead
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                contactId:
+                  type: integer
+                status:
+                  type: string
+      responses:
+        '201':
+          description: Lead created successfully
+  /tasks:
+    get:
+      summary: Retrieves a list of tasks
+      responses:
+        '200':
+          description: A list of tasks
+    post:
+      summary: Creates a new task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                dueDate:
+                  type: string
+                  format: date
+                status:
+                  type: string
+      responses:
+        '201':
+          description: Task created successfully

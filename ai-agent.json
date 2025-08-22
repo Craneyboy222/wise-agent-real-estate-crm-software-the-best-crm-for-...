@@ -1,0 +1,12 @@
+{
+  "agentName": "EnterpriseAssistant",
+  "capabilities": [
+    "ContactManagement",
+    "LeadTracking",
+    "TaskAutomation"
+  ],
+  "integrations": {
+    "emailMarketing": "MailChimp",
+    "mls": "Zillow"
+  }
+}
